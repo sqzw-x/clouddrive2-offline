@@ -9,6 +9,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { GM_registerMenuCommand } from "vite-plugin-monkey/dist/client";
 
 import { getConfig } from "@/config";
+import { formatBytes, parseEd2kFileSize } from "@/ed2k";
 import { addOffline } from "@/grpc/client";
 
 import { App } from "./ui/App";
@@ -55,7 +56,8 @@ function createOfflineButton(url: string): HTMLButtonElement {
   const icon = document.createElement("span");
   icon.className = "cd2-offline-btn__icon";
   const label = document.createElement("span");
-  label.textContent = "离线下载";
+  const size = parseEd2kFileSize(url);
+  label.textContent = size === null ? "离线下载" : `离线下载 (${formatBytes(size)})`;
   button.append(icon, label);
 
   button.addEventListener("click", async (event) => {
